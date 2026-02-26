@@ -1,0 +1,140 @@
+:root {
+  --bg-a: #e8f4ff;
+  --bg-b: #fff9eb;
+  --panel: rgba(255, 255, 255, 0.9);
+  --text: #1f2937;
+  --muted: #4b5563;
+  --primary: #005f73;
+  --primary-hover: #0a8098;
+  --secondary: #8b5e34;
+  --secondary-hover: #a56f3f;
+  --ring: rgba(0, 95, 115, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(130, 206, 250, 0.35), transparent 42%),
+    radial-gradient(circle at 85% 78%, rgba(251, 191, 36, 0.2), transparent 38%),
+    linear-gradient(135deg, var(--bg-a), var(--bg-b));
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(680px, 100%);
+  background: var(--panel);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.1);
+  padding: 24px;
+  animation: fadeInUp 420ms ease-out;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+}
+
+.subtitle {
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.status-row {
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+select {
+  width: 100%;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 1rem;
+  outline: none;
+  background: #fff;
+}
+
+select:focus {
+  box-shadow: 0 0 0 4px var(--ring);
+  border-color: rgba(0, 95, 115, 0.45);
+}
+
+.bounds {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 16px;
+  color: #fff;
+  background: var(--primary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+button:hover:enabled {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: var(--secondary);
+}
+
+button.secondary:hover:enabled {
+  background: var(--secondary-hover);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tip {
+  margin-top: 14px;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

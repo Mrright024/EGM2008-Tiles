@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EGM2008 省级裁切下载</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <h1>EGM2008 省级模型下载</h1>
+        <p class="subtitle">
+          后端会自动下载 <code>egm2008-1</code>，并预先裁切中国范围（含港澳台）。
+          你可以继续按省份下载更小的 <code>.pgm</code> 文件。
+        </p>
+
+        <div class="status-row">
+          <span>服务状态：</span>
+          <strong id="healthStatus">检查中...</strong>
+        </div>
+
+        <label class="field-label" for="provinceSelect">选择省份</label>
+        <select id="provinceSelect" disabled>
+          <option>加载中...</option>
+        </select>
+
+        <div class="bounds" id="boundsInfo">经纬度范围：-</div>
+
+        <div class="actions">
+          <button id="downloadBtn" disabled>下载省份 PGM</button>
+          <button id="downloadChinaBtn" class="secondary" disabled>下载中国裁切 PGM</button>
+        </div>
+
+        <p class="tip" id="tipText"></p>
+      </section>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+
